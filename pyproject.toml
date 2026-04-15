@@ -1,0 +1,25 @@
+[project]
+name = "eng-ai"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "altair<5",
+    "beautifulsoup4>=4.14.3",
+    "dateparser>=1.2.2",
+    "feedparser>=6.0.12",
+    "google-genai>=1.60.0",
+    "pandas>=3.0.0",
+    "pgvector>=0.4.2",
+    "psycopg2-binary>=2.9.11",
+    "pypdf>=6.6.0",
+    "python-dotenv>=1.2.1",
+    "python-slugify>=8.0.4",
+    "requests>=2.32.5",
+    "selenium>=4.40.0",
+    "sentence-transformers>=5.2.0",
+    "sqlalchemy>=2.0.46",
+    "tabulate>=0.9.0",
+    "webdriver-manager>=4.0.2",
+]

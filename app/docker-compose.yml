@@ -1,0 +1,55 @@
+services:
+  # --- SERVIÇO 1: BANCO DE DADOS (REUTILIZANDO VOLUME V1) ---
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: amom_db
+    restart: always
+    environment:
+      POSTGRES_USER: ${DB_USER:-santander}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-santander_ai}
+      POSTGRES_DB: ${DB_NAME:-santander_vector_db}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data # Monta os dados existentes
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql # Script de inicialização
+    networks:
+      - amom-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-santander} -d ${DB_NAME:-santander_vector_db}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # --- SERVIÇO 2: APLICAÇÃO ---
+  app:
+    build: .
+    container_name: amom_app
+    restart: unless-stopped
+    ports:
+      - "8501:8501"
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      - DB_HOST=db
+      - DB_PORT=5432
+    volumes:
+      - .:/app
+      - huggingface_cache:/root/.cache/huggingface
+    networks:
+      - amom-network
+
+# --- VOLUMES ---
+volumes:
+  pgdata:
+    # external: true # usar caso já tenha criado o DB
+    # name: app_pgdata # Nome exato do volume original
+  huggingface_cache:
+    name: huggingface_cache
+
+networks:
+  amom-network:
+    driver: bridge

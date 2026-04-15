@@ -1,0 +1,12 @@
+__pycache__/
+.venv/
+.git/
+.env
+data/
+pgdata/
+huggingface_cache/
+*.pdf
+*.json
+*.csv
+app_old/
+scripts/

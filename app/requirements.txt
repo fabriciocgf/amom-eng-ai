@@ -1,0 +1,10 @@
+streamlit
+pandas
+python-dotenv
+sqlalchemy
+psycopg2-binary
+sentence-transformers
+google-genai
+tabulate
+# O torch é pesado, baixamos a versão CPU para a imagem ficar menor
+# torch --index-url https://download.pytorch.org/whl/cpu
